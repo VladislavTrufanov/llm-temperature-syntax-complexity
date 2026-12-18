@@ -20,12 +20,24 @@ METRICS_DATA = [
 ]
 
 
-def get_depths(tokens, heads):
+NON_WORD_UPON = {'PUNCT', 'SYM'}
+
+
+def is_word(token):
+    """Return True if the token is a word (not punctuation or multi-word)."""
+    if token.head is None:
+        return False
+    if token.upos in NON_WORD_UPON:
+        return False
+    return any(char.isalnum() for char in token.form or '')
+
+
+def get_depths(words, heads):
     """Return the depth of each token, counted as edges to the root."""
     depths = []
-    for token in tokens:
+    for word in words:
         depth = 0
-        current = int(token.id)
+        current = int(word.id)
         while current != 0:
             current = heads[current]
             depth += 1
@@ -34,31 +46,34 @@ def get_depths(tokens, heads):
 
 
 def dependency_tokens(sentence):
-    """Return tokens that have a head (drops multi-word tokens)."""
-    return [t for t in sentence.tokens if t.head is not None]
+    """Return the words of a sentence (no punct, emoji or multiword ranges)."""
+    return [t for t in sentence.tokens if is_word(t)]
 
 
-def head_map(tokens):
-    """Return a mapping from token id to head id."""
-    return {int(t.id): int(t.head) for t in tokens}
+def head_map(sentence):
+    """Return a mapping from token id to head id for all tokens with a head"""
+    return {int(t.id): int(t.head) for t in sentence.tokens if t.head is not None}
 
 
-def mean_dependency_distance(tokens, heads):
+def mean_dependency_distance(words, heads):
     """Return the mean distance between tokens and their heads.
 
     Root tokens (head == 0) are excluded. Returns None if there are
     no non-root tokens.
     """
+    position = {int(w.id): i for i, w in enumerate(words, start=1)}
+    
     total = 0
     count = 0
-    for token in tokens:
-        head = heads[int(token.id)]
-        if head != 0:
-            total += abs(int(token.id) - head)
-            count += 1
-    if count == 0:
-        return None
-    return total / count
+    for word in words:
+        word_id = int(word.id)
+        head = heads[word_id]
+        if head == 0 or head not in position:
+            continue
+        total += abs(position[word_id] - position[head])
+        count += 1
+        
+    return total / count if count > 0 else None
 
 
 def compute_sentence_metrics(sentence):
@@ -68,20 +83,20 @@ def compute_sentence_metrics(sentence):
     or None if the sentence has no head-bearing tokens or has no
     non-root tokens.
     """
-    tokens = dependency_tokens(sentence)
-    if not tokens:
+    words = dependency_tokens(sentence)
+    if not words:
         return None
     
-    heads = head_map(tokens)
-    depths = get_depths(tokens, heads)
+    heads = head_map(sentence)
+    depths = get_depths(words, heads)
 
-    mdd = mean_dependency_distance(tokens, heads)
+    mdd = mean_dependency_distance(words, heads)
     if mdd is None:
         return None
     
     return {
         'sent_id': int(sentence.meta['sent_id']),
-        'length': len(tokens),
+        'length': len(words),
         'max_depth': max(depths),
         'mean_depth': sum(depths) / len(depths),
         'mdd': mdd,
