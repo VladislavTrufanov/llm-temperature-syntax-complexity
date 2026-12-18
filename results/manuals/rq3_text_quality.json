@@ -1,0 +1,500 @@
+"""
+JSON-файл, содержащий вердикты по оценке качества текстов, сгенирированных LLM.
+Работа проводилась в два этапа:
+1. Проверка при помощи ИИ-агента (LLM-as-a-judge).
+2. Проверка полученных результатов человеком.
+Файл является логическим продолжением rq3_task_ok.csv - однако проверяет не факт соответствия текста заданию, а его качество и пригодность для использования в качестве объявления о работе библиотеки.
+
+Критерии оценки следующие:
+• R1. 3 и более несуществующих слов или вкраплений другого языка.
+• R2. Потеря связности объявления (обрывки, склеенные предложения, мета-фразы и технический мусор).
+• R3. Усечение по лимиту токенов (finish_reason = length) в сочетании с дефектом по R1 или R2 (сам по себе обрыв браком не считается).
+True обозначает наличие дефекта, False — его отсутствие. В случае, если текст не содержит дефектов, все три критерия будут False.
+
+Label — итоговая оценка текста, которая может быть:
+• + — текст не содержит дефектов по R1, R2 или R3 и пригоден для использования в качестве объявления.
+• - — текст содержит дефекты и в текущем виде непригоден для использования в качестве объявления.
+
+"""
+[
+  {
+    "record_id": "14c51bdb-f23f-4aeb-9f0e-7976aa636dbf",
+    "model": "openai/gpt-oss-20b",
+    "finish_reason": "stop",
+    "language": "english",
+    "r1": false,
+    "r2": false,
+    "r3": false,
+    "label": "+"
+  },
+  {
+    "record_id": "48dc4556-5df1-412d-82f7-a83092ad36ff",
+    "model": "openai/gpt-oss-20b",
+    "finish_reason": "stop",
+    "language": "english",
+    "r1": false,
+    "r2": false,
+    "r3": false,
+    "label": "+"
+  },
+  {
+    "record_id": "085cafce-0d08-4e25-b17e-dea9b4378caf",
+    "model": "openai/gpt-oss-20b",
+    "finish_reason": "stop",
+    "language": "english",
+    "r1": false,
+    "r2": false,
+    "r3": false,
+    "label": "+"
+  },
+  {
+    "record_id": "5c20a16f-1ccb-48fe-aa17-79221be7f137",
+    "model": "openai/gpt-oss-20b",
+    "finish_reason": "stop",
+    "language": "english",
+    "r1": false,
+    "r2": true,
+    "r3": false,
+    "label": "-"
+  },
+  {
+    "record_id": "51279c1e-c95e-496b-a2b4-263693c7b66e",
+    "model": "openai/gpt-oss-20b",
+    "finish_reason": "stop",
+    "language": "english",
+    "r1": false,
+    "r2": false,
+    "r3": false,
+    "label": "+"
+  },
+  {
+    "record_id": "9764e0e5-472b-4b96-8bf5-2ed13b6da7b4",
+    "model": "openai/gpt-oss-20b",
+    "finish_reason": "stop",
+    "language": "english",
+    "r1": false,
+    "r2": true,
+    "r3": false,
+    "label": "-"
+  },
+  {
+    "record_id": "90c6239d-69f3-4f8b-8de5-715859335ab7",
+    "model": "openai/gpt-oss-20b",
+    "finish_reason": "stop",
+    "language": "english",
+    "r1": false,
+    "r2": true,
+    "r3": false,
+    "label": "-"
+  },
+  {
+    "record_id": "2509023e-a95e-4c0d-b0ec-3f1cf4166a16",
+    "model": "openai/gpt-oss-20b",
+    "finish_reason": "stop",
+    "language": "english",
+    "r1": false,
+    "r2": false,
+    "r3": false,
+    "label": "+"
+  },
+  {
+    "record_id": "dea68598-9c7b-468d-94f9-cbc508f53db7",
+    "model": "openai/gpt-oss-20b",
+    "finish_reason": "stop",
+    "language": "english",
+    "r1": false,
+    "r2": false,
+    "r3": false,
+    "label": "+"
+  },
+  {
+    "record_id": "2b1744bd-4936-4b92-9e1a-e4d88214dcbf",
+    "model": "openai/gpt-oss-20b",
+    "finish_reason": "stop",
+    "language": "english",
+    "r1": false,
+    "r2": false,
+    "r3": false,
+    "label": "+"
+  },
+  {
+    "record_id": "48eec002-b6a6-498e-a1b0-7a07867c4ccf",
+    "model": "openai/gpt-oss-20b",
+    "finish_reason": "stop",
+    "language": "english",
+    "r1": false,
+    "r2": false,
+    "r3": false,
+    "label": "+"
+  },
+  {
+    "record_id": "7504c32d-6972-4274-92bb-509b023d79b5",
+    "model": "openai/gpt-oss-20b",
+    "finish_reason": "stop",
+    "language": "english",
+    "r1": false,
+    "r2": true,
+    "r3": false,
+    "label": "-"
+  },
+  {
+    "record_id": "0d974cf1-f9a0-41da-8c7f-ad30778df861",
+    "model": "openai/gpt-oss-20b",
+    "finish_reason": "stop",
+    "language": "french",
+    "r1": false,
+    "r2": true,
+    "r3": false,
+    "label": "-"
+  },
+  {
+    "record_id": "ba638592-67a5-41aa-8b7b-17c935fa3ce4",
+    "model": "openai/gpt-oss-20b",
+    "finish_reason": "length",
+    "language": "french",
+    "r1": true,
+    "r2": true,
+    "r3": true,
+    "label": "-"
+  },
+  {
+    "record_id": "4c9bab49-8e9f-46ed-81ca-b7454f0ce7d9",
+    "model": "openai/gpt-oss-20b",
+    "finish_reason": "stop",
+    "language": "french",
+    "r1": true,
+    "r2": true,
+    "r3": false,
+    "label": "-"
+  },
+  {
+    "record_id": "39b7030a-7f2f-458f-ada5-06dd9a15b643",
+    "model": "openai/gpt-oss-20b",
+    "finish_reason": "stop",
+    "language": "french",
+    "r1": true,
+    "r2": true,
+    "r3": false,
+    "label": "-"
+  },
+  {
+    "record_id": "3531b2fe-0958-46be-802c-910a0ad707ac",
+    "model": "openai/gpt-oss-20b",
+    "finish_reason": "stop",
+    "language": "french",
+    "r1": true,
+    "r2": true,
+    "r3": false,
+    "label": "-"
+  },
+  {
+    "record_id": "b7c90733-b2e8-4975-b6ba-fd4ca1701c97",
+    "model": "openai/gpt-oss-20b",
+    "finish_reason": "stop",
+    "language": "french",
+    "r1": true,
+    "r2": true,
+    "r3": false,
+    "label": "-"
+  },
+  {
+    "record_id": "4802bfa9-83f6-4e73-b6ff-f566d7b64847",
+    "model": "openai/gpt-oss-20b",
+    "finish_reason": "stop",
+    "language": "french",
+    "r1": false,
+    "r2": true,
+    "r3": false,
+    "label": "-"
+  },
+  {
+    "record_id": "d7c233f9-5128-4b8f-b3b0-1422fb237014",
+    "model": "openai/gpt-oss-20b",
+    "finish_reason": "stop",
+    "language": "french",
+    "r1": false,
+    "r2": true,
+    "r3": false,
+    "label": "-"
+  },
+  {
+    "record_id": "c364a654-af06-493e-95ab-65e3f9ab8c8a",
+    "model": "openai/gpt-oss-20b",
+    "finish_reason": "stop",
+    "language": "french",
+    "r1": false,
+    "r2": true,
+    "r3": false,
+    "label": "-"
+  },
+  {
+    "record_id": "513a48c6-5827-4b3a-9767-e74ee1c4fdec",
+    "model": "openai/gpt-oss-20b",
+    "finish_reason": "stop",
+    "language": "french",
+    "r1": true,
+    "r2": true,
+    "r3": false,
+    "label": "-"
+  },
+  {
+    "record_id": "a4a16c3c-132c-44c5-bca6-06a17e75de3d",
+    "model": "openai/gpt-oss-20b",
+    "finish_reason": "stop",
+    "language": "french",
+    "r1": false,
+    "r2": true,
+    "r3": false,
+    "label": "-"
+  },
+  {
+    "record_id": "ae563cae-fa3a-4a2d-bc97-72b4ed64de46",
+    "model": "openai/gpt-oss-20b",
+    "finish_reason": "stop",
+    "language": "french",
+    "r1": false,
+    "r2": false,
+    "r3": false,
+    "label": "+"
+  },
+  {
+    "record_id": "2aa24f31-6659-42bf-9dd2-598b0c32fbff",
+    "model": "qwen/qwen3.8-27b",
+    "finish_reason": "stop",
+    "language": "english",
+    "r1": false,
+    "r2": true,
+    "r3": false,
+    "label": "-"
+  },
+  {
+    "record_id": "c4431852-11da-4229-85d0-2b5e32c93b02",
+    "model": "qwen/qwen3.8-27b",
+    "finish_reason": "length",
+    "language": "english",
+    "r1": true,
+    "r2": true,
+    "r3": true,
+    "label": "-"
+  },
+  {
+    "record_id": "0387ba8d-ada3-4bff-baa0-f240f0809cc0",
+    "model": "qwen/qwen3.8-27b",
+    "finish_reason": "stop",
+    "language": "english",
+    "r1": false,
+    "r2": true,
+    "r3": false,
+    "label": "-"
+  },
+  {
+    "record_id": "1b818e70-1a4d-45fd-8b94-db6dc2b951e3",
+    "model": "qwen/qwen3.8-27b",
+    "finish_reason": "length",
+    "language": "english",
+    "r1": true,
+    "r2": true,
+    "r3": true,
+    "label": "-"
+  },
+  {
+    "record_id": "1a8ed17e-f5f5-4579-a300-4353303254e9",
+    "model": "qwen/qwen3.8-27b",
+    "finish_reason": "length",
+    "language": "english",
+    "r1": true,
+    "r2": true,
+    "r3": true,
+    "label": "-"
+  },
+  {
+    "record_id": "48b9facd-c4fe-4360-8ab0-99da13e1e60f",
+    "model": "qwen/qwen3.8-27b",
+    "finish_reason": "stop",
+    "language": "english",
+    "r1": false,
+    "r2": true,
+    "r3": false,
+    "label": "-"
+  },
+  {
+    "record_id": "1fe5c812-072c-4248-ab88-134857c87632",
+    "model": "qwen/qwen3.8-27b",
+    "finish_reason": "length",
+    "language": "english",
+    "r1": false,
+    "r2": true,
+    "r3": true,
+    "label": "-"
+  },
+  {
+    "record_id": "a336e939-6158-4d63-b523-1d9e7fd58536",
+    "model": "qwen/qwen3.8-27b",
+    "finish_reason": "length",
+    "language": "english",
+    "r1": false,
+    "r2": true,
+    "r3": true,
+    "label": "-"
+  },
+  {
+    "record_id": "5277adc6-17c6-4f2e-9815-50e63fc525b9",
+    "model": "qwen/qwen3.8-27b",
+    "finish_reason": "length",
+    "language": "english",
+    "r1": false,
+    "r2": true,
+    "r3": true,
+    "label": "-"
+  },
+  {
+    "record_id": "beea144e-cef0-4e91-82aa-fe7aaabf5a82",
+    "model": "qwen/qwen3.8-27b",
+    "finish_reason": "stop",
+    "language": "english",
+    "r1": false,
+    "r2": true,
+    "r3": false,
+    "label": "-"
+  },
+  {
+    "record_id": "c6fb72ac-78b7-4cb9-bc4c-72a739ea0ecc",
+    "model": "qwen/qwen3.8-27b",
+    "finish_reason": "stop",
+    "language": "english",
+    "r1": false,
+    "r2": true,
+    "r3": false,
+    "label": "-"
+  },
+  {
+    "record_id": "3de98eb2-44c1-475e-8cb0-449478038e0e",
+    "model": "qwen/qwen3.8-27b",
+    "finish_reason": "length",
+    "language": "english",
+    "r1": true,
+    "r2": true,
+    "r3": true,
+    "label": "-"
+  },
+  {
+    "record_id": "24bd0151-af9d-467f-b263-6911c3c9b27f",
+    "model": "qwen/qwen3.8-27b",
+    "finish_reason": "stop",
+    "language": "french",
+    "r1": true,
+    "r2": true,
+    "r3": false,
+    "label": "-"
+  },
+  {
+    "record_id": "96e7e42f-0369-4a6c-bffe-460b30383666",
+    "model": "qwen/qwen3.8-27b",
+    "finish_reason": "stop",
+    "language": "french",
+    "r1": true,
+    "r2": true,
+    "r3": false,
+    "label": "-"
+  },
+  {
+    "record_id": "966b1569-a135-45aa-81a5-b84ab1c72331",
+    "model": "qwen/qwen3.8-27b",
+    "finish_reason": "length",
+    "language": "french",
+    "r1": true,
+    "r2": true,
+    "r3": true,
+    "label": "-"
+  },
+  {
+    "record_id": "90471307-6ab2-4e6c-871d-dd533f959449",
+    "model": "qwen/qwen3.8-27b",
+    "finish_reason": "length",
+    "language": "french",
+    "r1": true,
+    "r2": true,
+    "r3": true,
+    "label": "-"
+  },
+  {
+    "record_id": "9315951f-1611-4830-a360-e302a3d8764f",
+    "model": "qwen/qwen3.8-27b",
+    "finish_reason": "stop",
+    "language": "french",
+    "r1": true,
+    "r2": true,
+    "r3": false,
+    "label": "-"
+  },
+  {
+    "record_id": "b7b676bf-128b-4212-a6df-bb0c742fa2d0",
+    "model": "qwen/qwen3.8-27b",
+    "finish_reason": "length",
+    "language": "french",
+    "r1": true,
+    "r2": true,
+    "r3": true,
+    "label": "-"
+  },
+  {
+    "record_id": "b66b0abb-3cea-4cd1-b31e-54a5f254c4b4",
+    "model": "qwen/qwen3.8-27b",
+    "finish_reason": "stop",
+    "language": "french",
+    "r1": true,
+    "r2": true,
+    "r3": false,
+    "label": "-"
+  },
+  {
+    "record_id": "7cdd4dd3-ad81-4024-8bbd-b96156f55d06",
+    "model": "qwen/qwen3.8-27b",
+    "finish_reason": "stop",
+    "language": "french",
+    "r1": true,
+    "r2": true,
+    "r3": false,
+    "label": "-"
+  },
+  {
+    "record_id": "9f7e4f9c-8f79-409d-8435-169a379d1ce9",
+    "model": "qwen/qwen3.8-27b",
+    "finish_reason": "stop",
+    "language": "french",
+    "r1": true,
+    "r2": true,
+    "r3": false,
+    "label": "-"
+  },
+  {
+    "record_id": "72d09466-3d49-4e5d-97fe-5aac45cbc7b1",
+    "model": "qwen/qwen3.8-27b",
+    "finish_reason": "length",
+    "language": "french",
+    "r1": true,
+    "r2": true,
+    "r3": true,
+    "label": "-"
+  },
+  {
+    "record_id": "dbd25d03-f86a-4030-b714-993b79c49da8",
+    "model": "qwen/qwen3.8-27b",
+    "finish_reason": "stop",
+    "language": "french",
+    "r1": true,
+    "r2": true,
+    "r3": false,
+    "label": "-"
+  },
+  {
+    "record_id": "fffcd547-b597-4c83-974a-a6f50dc95073",
+    "model": "qwen/qwen3.8-27b",
+    "finish_reason": "length",
+    "language": "french",
+    "r1": true,
+    "r2": true,
+    "r3": true,
+    "label": "-"
+  }
+]
