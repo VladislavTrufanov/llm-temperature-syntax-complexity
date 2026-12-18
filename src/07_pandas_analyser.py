@@ -11,6 +11,13 @@ METRICS = [
     'mdd_med_median',
     'length_med_median']
 
+LABELS = {
+    'mean_depth_med_median': 'mean depth (cell median of text medians)',
+    'max_depth_med_median': 'max depth (cell median of text medians)',
+    'mdd_med_median': 'MDD (cell median of text medians)',
+    'length_med_median': 'sentence length (cell median of text medians)',
+}
+
 COLORS = {
     ('english', 'formal'): '#58a6ff',
     ('english', 'casual'): '#3fb950',
@@ -56,7 +63,7 @@ def plot_model(table, metric, model_name, languages, prompt_types, output_path, 
         )
     plt.title(model_name)
     plt.xlabel('temperature')
-    plt.ylabel(metric)
+    plt.ylabel(LABELS.get(metric, metric))
     plt.legend()
     plt.xticks(XTICKS)
     if ylim is not None:
